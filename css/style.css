@@ -1,0 +1,683 @@
+/* ================= GLOBAL FORM STYLES ================= */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+/* ================= CENTER ALL FORMS ================= */
+.section form {
+    margin: 30px auto;
+}
+
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.2);
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+}
+
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #b8860b;
+    --secondary-color: #333;
+    --bg-light: #f9f9f9;
+    --white: #ffffff;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg-light);
+    color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+/* ================= HEADER ================= */
+.main-header {
+    background: #fff8f8;
+    padding: 10px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-title h1,
+.header-title h2 {
+    color: #b30000;
+}
+
+/* ================= NAV ================= */
+.main-nav {
+    position: relative;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background: #746ec9;
+    color: white;
+}
+
+.nav-toggle {
+    display: none;
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Mobile Nav */
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #fff0f0;
+        width: 100%;
+    }
+    .nav-links.show { display: flex; }
+}
+
+/* ================= HELPLINE ================= */
+.helpline-wrapper {
+    background: #fff0f0;
+    overflow: hidden;
+    height: 40px;
+    position: relative;
+}
+
+.helpline-scroll {
+    position: absolute;
+    white-space: nowrap;
+    animation: scrollText 40s linear infinite;
+}
+
+.helpline-scroll span {
+    font-weight: bold;
+    color: #d80000;
+    font-size: 18px;
+}
+
+@keyframes scrollText {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+}
+
+/* ================= HERO ================= */
+.hero {
+    height: clamp(45vh, 60vh, 70vh);
+    background: url("../images/event2.jpg") center 20% / cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin: 15px 0;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: var(--primary-color);
+    padding: 12px 30px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background: #daa520;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.intro-text {
+    max-width: 750px;
+    margin: auto;
+    font-size: 1.1rem;
+}
+
+/* ================= QUICK LINKS ================= */
+.quick-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #daa520;
+}
+
+/* ================= HIGHLIGHTS ================= */
+.highlights {
+    background: #fff8f0;
+}
+
+.highlight-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    width: 260px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.social-icons a {
+    color: white;
+    margin: 0 10px;
+    font-size: 1.2rem;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+}
+
+/* ================= MOBILE ================= */
+@media(max-width:768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+}
+
+/* ================= EVENTS GALLERY ================= */
+
+.gallery-container {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+}
+
+.gallery-container::-webkit-scrollbar {
+    display: none; /* Chrome */
+}
+
+.gallery-scroll {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    width: max-content;
+    animation: galleryScroll 40s linear infinite;
+}
+
+.gallery-scroll img {
+    height: 220px;
+    width: auto;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease;
+}
+
+.gallery-scroll img:hover {
+    transform: scale(1.15);
+}
+
+/* Auto scroll animation (desktop only) */
+@keyframes galleryScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ================= IMAGE MODAL ================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 10px;
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ================= MOBILE OPTIMIZATION ================= */
+
+@media (max-width: 768px) {
+    .gallery-scroll {
+        animation: none; /* stop auto scroll */
+        overflow-x: auto;
+    }
+
+    .gallery-scroll img {
+        height: 160px;
+    }
+}
+
+/* ================= JOIN PAGE ================= */
+.section {
+    padding: 60px 20px;
+}
+
+.section h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+/* Join Form Styling */
+#joinForm {
+    max-width: 500px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+#joinForm input,
+#joinForm textarea {
+    font-size: 1rem;
+}
+
+#joinForm textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+#joinForm button {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b8860b, #daa520);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#joinForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    .section h2 {
+        font-size: 1.6rem;
+    }
+
+    #joinForm {
+        padding: 20px;
+    }
+}
+
+/* ================= MEDICAL ASSISTANCE PAGE ================= */
+#medicalForm {
+    max-width: 520px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+#medicalForm input,
+#medicalForm textarea {
+    font-size: 1rem;
+}
+
+#medicalForm textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+#medicalForm button {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #b30000, #d80000);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#medicalForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(216, 0, 0, 0.35);
+}
+
+/* Info box (optional future use) */
+.medical-note {
+    max-width: 520px;
+    margin: 20px auto 0;
+    background: #fff4f4;
+    border-left: 5px solid #d80000;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    #medicalForm {
+        padding: 22px;
+    }
+
+    #medicalForm button {
+        font-size: 1rem;
+    }
+}
+
+/* ================= PRATIBHA PURASKARA PAGE ================= */
+#pratibhaForm {
+    max-width: 520px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+#pratibhaForm input,
+#pratibhaForm textarea {
+    font-size: 1rem;
+}
+
+#pratibhaForm textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+#pratibhaForm button {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #006400, #2e8b57);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#pratibhaForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(46, 139, 87, 0.35);
+}
+
+/* Optional Info Box */
+.pratibha-note {
+    max-width: 520px;
+    margin: 20px auto 0;
+    background: #f0fff4;
+    border-left: 5px solid #2e8b57;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    #pratibhaForm {
+        padding: 22px;
+    }
+
+    #pratibhaForm button {
+        font-size: 1rem;
+    }
+}
+
+/* ================= STUDY ASSISTANCE PAGE ================= */
+#studyForm {
+    max-width: 520px;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+#studyForm input,
+#studyForm textarea {
+    font-size: 1rem;
+}
+
+#studyForm textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+#studyForm button {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #003366, #00509e);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#studyForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 80, 158, 0.35);
+}
+
+/* Optional Info Box */
+.study-note {
+    max-width: 520px;
+    margin: 20px auto 0;
+    background: #f0f6ff;
+    border-left: 5px solid #00509e;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    #studyForm {
+        padding: 22px;
+    }
+
+    #studyForm button {
+        font-size: 1rem;
+    }
+}
+
+/* ================= YOUTUBE PAGE ================= */
+.intro-text {
+    text-align: center;
+    max-width: 700px;
+    margin: 10px auto 30px;
+    font-size: 1.05rem;
+    color: #555;
+}
+
+/* Video Grid */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Video Card */
+.video-item {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.video-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Video Frame */
+.video-item iframe {
+    border: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+/* Video Title */
+.video-item h3 {
+    font-size: 1rem;
+    padding: 12px 15px;
+    text-align: center;
+    background: #f8f9fa;
+    color: #222;
+}
+
+/* Mobile Optimization */
+@media (max-width: 480px) {
+    .video-item h3 {
+        font-size: 0.95rem;
+    }
+}
+
+/* ================= INFO VIDEO ================= */
+.info-video {
+    max-width: 700px;
+    margin: 40px auto 0;
+    text-align: center;
+}
+
+.info-video h3 {
+    margin-bottom: 10px;
+    color: #0b5ed7;
+}
+
+.video-note {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* Responsive YouTube */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
